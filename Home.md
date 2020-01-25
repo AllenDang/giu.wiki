@@ -30,10 +30,10 @@ Most of the widgets are easy to understand by seeing it's function signiture.
 
 If you want to know more about how to use a specified widget, check [examples/simple/](https://github.com/AllenDang/giu/tree/master/examples/simple), it contains the usage of all widgets.
 
-To creata custom widget, check [examples/customwidget](https://github.com/AllenDang/giu/tree/master/examples/customwidget)
+To create custom widget, check [examples/customwidget](https://github.com/AllenDang/giu/tree/master/examples/customwidget)
 
 ## Event handling
-To check key/mouse events against specified widget, place following APIs below the widget.
+To check key/mouse events against specified widget, place following APIs (giu.IsItemXXX, giu.IsKeyXXX, giu.IsMouseXXX) below the widget.
 
 ```
 // Create a button
