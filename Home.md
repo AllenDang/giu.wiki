@@ -32,6 +32,12 @@ If you want to know more about how to use a specified widget, check [examples/si
 
 To create custom widget, check [examples/customwidget](https://github.com/AllenDang/giu/tree/master/examples/customwidget)
 
+Another thing need to mention is the id of a interactable widget (button, InputText, selectable, etc...) should be unique.
+
+To avoid the label becomes hard to read, add "##" in id string, any string after "##" will not be rendered, but still read a id.
+
+For example, "Button##1", will be rendered as "Button". "##Button1" will be rendered as "".
+
 ## Event handling
 To check key/mouse events against specified widget, place following APIs (giu.IsItemXXX, giu.IsKeyXXX, giu.IsMouseXXX) below the widget.
 
