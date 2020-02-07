@@ -63,6 +63,9 @@ Check [examples/update](https://github.com/AllenDang/giu/tree/master/examples/up
 
 **Note that giu.NewTextureFromRgba should be called in a new goroutine to keep GUI alive.**
 
+## Dialog
+If you need OS related dialogs like OpenFileDialog, SaveDialog and etc, check [sqweek/dialog](https://github.com/sqweek/dialog), it provides cross platform dialogs.
+
 ## Drawing
 Check [examples/canvas](https://github.com/AllenDang/giu/tree/master/examples/canvas) for usage.
 
