@@ -32,6 +32,8 @@ If you want to know more about how to use a specified widget, check [examples/si
 
 To create custom widget, check [examples/customwidget](https://github.com/AllenDang/giu/tree/master/examples/customwidget)
 
+To create a custom widget which needs to maintain it's own state, check [ProgressIndicator](https://github.com/AllenDang/giu/blob/master/ProgressIndicator.go), here is the demo [examples/extrawidgets](https://github.com/AllenDang/giu/tree/master/examples/extrawidgets).
+
 Another thing need to mention is the id of a interactable widget (button, InputText, selectable, etc...) should be unique.
 
 To avoid the label becomes hard to read, add "##" in id string, any string after "##" will not be rendered, but still read a id.
