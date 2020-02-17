@@ -28,7 +28,7 @@ With this system, if you want to create a part of UI dynamically, just create fu
 ## Widgets
 Most of the widgets are easy to understand by seeing it's function signiture.
 
-If you want to know more about how to use a specified widget, check [examples/simple/](https://github.com/AllenDang/giu/tree/master/examples/simple), it contains the usage of all widgets.
+If you want to know more about how to use a specified widget, check [examples/widgets/](https://github.com/AllenDang/giu/tree/master/examples/widgets), it contains the usage of all widgets.
 
 To create custom widget, check [examples/customwidget](https://github.com/AllenDang/giu/tree/master/examples/customwidget)
 
