@@ -25,6 +25,11 @@ If you want to place multiple widgets one next to another in a same line, use gi
 
 With this system, if you want to create a part of UI dynamically, just create function returns giu.Layout or giu.Widget.
 
+### Split Layout
+To create live resizing split layout (horizontal or vertical), check [examples/splitter](https://github.com/AllenDang/giu/tree/master/examples/splitter).
+
+![Split Layout Demo](https://raw.githubusercontent.com/AllenDang/giu/master/examples/splitter/SplitLayout.gif)
+
 ## Widgets
 Most of the widgets are easy to understand by seeing it's function signiture.
 
