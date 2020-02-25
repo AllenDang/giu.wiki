@@ -71,6 +71,24 @@ Check [examples/update](https://github.com/AllenDang/giu/tree/master/examples/up
 **Note that giu.NewTextureFromRgba should be called in a new goroutine to keep GUI alive.**
 
 ## Dialog
+
+### Messagebox
+To use giu.Msgbox, you will need to embed giu.PrepareMsgbox in the end of the window layout.
+
+```
+giu.SingleWindow("Msgbox demo", giu.Layout{
+  // You layout.
+  ...
+  giu.PrepareMsgbox(),
+})
+```
+
+After that, you could invoke giu.Msgbox at anywhere to display a message box.
+
+### Custom dialogs
+Use giu.PopupModal to build a custom dialog, and use giu.OpenPopup and giu.CloseCurrentPopup to control it.
+
+### OS related dialogs
 If you need OS related dialogs like OpenFileDialog, SaveDialog and etc, check [sqweek/dialog](https://github.com/sqweek/dialog), it provides cross platform dialogs.
 
 ## Drawing
