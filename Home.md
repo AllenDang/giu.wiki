@@ -45,10 +45,23 @@ To avoid the label becomes hard to read, add "##" in id string, any string after
 
 For example, "Button##1", will be rendered as "Button". "##Button1" will be rendered as "".
 
+### Create widgets from loop
+Use giu.RangeBuilder.
+```go
+layout := g.Layout {
+  g.RangeBuilder("Buttons", []interface{}{"Button1", "Button2", "Button3"}, func(i int, v interface{}) g.Widget {
+    str := v.(string)
+    return g.Button(str, func() {
+      fmt.Println(str, "is clicked")
+    })
+  })
+}
+```
+
 ## Event handling
 To check key/mouse events against specified widget, place following APIs (giu.IsItemXXX, giu.IsKeyXXX, giu.IsMouseXXX) below the widget.
 
-```
+```go
 // Create a button
 giu.Button("Click Me", nil)
 // Place the event handling APIs right after the button to capture key/mouse events.
@@ -75,7 +88,7 @@ Check [examples/update](https://github.com/AllenDang/giu/tree/master/examples/up
 ### Messagebox
 To use giu.Msgbox, you will need to embed giu.PrepareMsgbox in the end of the window layout.
 
-```
+```go
 giu.SingleWindow("Msgbox demo", giu.Layout{
   // You layout.
   ...
@@ -99,7 +112,7 @@ Check [examples/dynamicfont](https://github.com/AllenDang/giu/tree/master/exampl
 
 To use several fonts, do it like this:
 
-```
+```go
 var (
   font1 imgui.Font
   font2 imgui.Font
