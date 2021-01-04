@@ -145,4 +145,28 @@ func loop() {
 TBD
 
 ## Deployment
-TBD
+### Build Windows executable from MacOS
+1. Install mingw-w64.
+`brew install mingw-w64`
+
+2. Create a build script in your project's root, say `build_win.sh` like below, change the app icon path and *YourExeName*.
+```sh
+cat > YourExeName.rc << EOL
+id ICON "./res/app_win.ico"
+GLFW_ICON ICON "./res/app_win.ico"
+EOL
+
+x86_64-w64-mingw32-windres YourExeName.rc -O coff -o YourExeName.syso
+
+GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ HOST=x86_64-w64-mingw32 go build -ldflags "-s -w -H=windowsgui -extldflags=-static" -p 4 -v -o YourExeName.exe
+
+rm YourExeName.syso
+rm YourExeName.rc
+```
+
+3. Set `build_win.sh` to be executable.
+```sh
+chmod +x ./build_win.sh
+```
+
+4. Run `/.build_win.sh`.
