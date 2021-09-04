@@ -65,9 +65,9 @@ To check key/mouse events against specified widget, place giu.Event() below the 
 // Create a button
 giu.Button("Click Me")
 // Place the event handling APIs right after the button to capture key/mouse events.
-giu.Event().OnDClick(func() {
+giu.Event().OnActivate(func() {
     // Do event handling here. 
-}
+}).OnDeactivate(func() {})
 ```
 
 The tooltip and context menu works in the same way.
