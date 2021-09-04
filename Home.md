@@ -59,16 +59,14 @@ layout := g.Layout {
 ```
 
 ## Event handling
-To check key/mouse events against specified widget, place following APIs (giu.IsItemXXX, giu.IsKeyXXX, giu.IsMouseXXX) below the widget.
+To check key/mouse events against specified widget, place giu.Event() below the widget.
 
 ```go
 // Create a button
-giu.Button("Click Me", nil)
+giu.Button("Click Me")
 // Place the event handling APIs right after the button to capture key/mouse events.
-giu.Custom(func() {
-  if giu.IsItemHovered() {
+giu.Event().OnDClick(func() {
     // Do event handling here. 
-  }
 }
 ```
 
