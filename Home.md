@@ -106,38 +106,7 @@ If you need OS related dialogs like OpenFileDialog, SaveDialog and etc, check [s
 Check [examples/canvas](https://github.com/AllenDang/giu/tree/master/examples/canvas) for usage.
 
 ## Font related
-Check [examples/dynamicfont](https://github.com/AllenDang/giu/tree/master/examples/dynmiacloadfont) for usage.
-
-To use several fonts, do it like this:
-
-```go
-var (
-  font1 imgui.Font
-  font2 imgui.Font
-)
-func initFont() {
-  fonts := giu.Context.IO().Fonts()
-  font1 = fonts.AddFontFromFileTTFV(
-      "/System/Library/Fonts/STHeiti Light.ttc", <- Font file path
-      14,                                        <- Font size
-      imgui.DefaultFontConfig,                   <- Usually you don't need to modify this
-      fonts.GlyphRangesChineseFull())            <- Add Chinese glyph ranges to display chinese characters
-
-  font2 = fonts.AddFontFromFileTTFV(
-      "/System/Library/Fonts/STHeiti Light.ttc", 
-      24,
-      imgui.DefaultFontConfig,
-      fonts.GlyphRangesDefault())               <- Add a big font for ASCII
-}
-
-func loop() {
-  ...
-  giu.PushFont(font2)
-  giu.Label("I'm a label with big font")
-  giu.PopFont()
-  ...
-}
-```
+Check [examples/multiplefonts](https://github.com/AllenDang/giu/tree/master/examples/multiplefonts) for usage.
 
 ## Style related
 TBD
