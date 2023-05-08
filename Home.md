@@ -85,21 +85,21 @@ Since [v0.5.5](https://github.com/AllenDang/giu/releases/tag/v0.5.5) giu impleme
 It counts widget during rendering and adds unique number at the end of its ID. So if you create widgets in a normal way (e.g. by `giu.Button("name")` you don't need to worry about ID.
 
 ### Create widgets from loop
-Use giu.RangeBuilder.
+Use `giu.RangeBuilder`.
+
 ```go
-layout := g.Layout {
-  g.RangeBuilder("Buttons", []interface{}{"Button1", "Button2", "Button3"}, func(i int, v interface{}) g.Widget {
-    str := v.(string)
-    return g.Button(str, func() {
-      fmt.Println(str, "is clicked")
+layout := g.Layout{
+    g.RangeBuilder("Buttons", []interface{}{"Button1", "Button2", "Button3"}, func(i int, v interface{}) g.Widget {
+        str := v.(string)
+        return g.Button(str, func() {
+            fmt.Println(str, "is clicked")
+        })
     })
-  })
 }
 ```
 
-
 ## Event handling
-To check key/mouse events against specified widget, place giu.Event() below the widget.
+To check key/mouse events against specified widget, place `giu.Event()` below the widget.
 
 ```go
 // Create a button
@@ -107,37 +107,36 @@ giu.Button("Click Me")
 // Place the event handling APIs right after the button to capture key/mouse events.
 giu.Event().OnHover(func() {
     // Do event handling here. 
-}).OnDoubleClick(func() {})
+}).OnDoubleClick(func() {
+    fmt.Println("Double cicked")
+})
 ```
 
 The tooltip and context menu works in the same way.
 
 ## Multi-thread handling
-giu.Call, giu.CallErr, giu.CallVar is provided to invoke GUI creation related code in another goroutine.
 
-Since giu has a mechanism to only redraw the GUI when user events (keyboard/mouse) occurred, so if you update a variable in a goroutine, call giu.Update() to inform GUI to redraw immediately.
+Since giu has a mechanism to only redraw the GUI when user events (keyboard/mouse) occurred, so if you update a variable in a goroutine, call `giu.Update()`
+to inform GUI to redraw immediately.
 
 Check [examples/update](https://github.com/AllenDang/giu/tree/master/examples/update)
-
-**Note that giu.NewTextureFromRgba should be called in a new goroutine to keep GUI alive.**
 
 ## Dialog
 
 ### Messagebox
-To use giu.Msgbox, you will need to embed giu.PrepareMsgbox in the end of the window layout.
+To use `giu.Msgbox`, you will need to embed giu.PrepareMsgbox in the end of the window layout.
 
 ```go
-giu.SingleWindow("Msgbox demo", giu.Layout{
+giu.SingleWindow().Layout(
   // You layout.
-  ...
   giu.PrepareMsgbox(),
-})
+)
 ```
 
-After that, you could invoke giu.Msgbox at anywhere to display a message box.
+After that, you could invoke `giu.Msgbox` at anywhere to display a message box.
 
 ### Custom dialogs
-Use giu.PopupModal to build a custom dialog, and use giu.OpenPopup and giu.CloseCurrentPopup to control it.
+Use `giu.PopupModal` to build a custom dialog, and use `giu.OpenPopup` and `giu.CloseCurrentPopup` to control it.
 
 ### OS related dialogs
 If you need OS related dialogs like OpenFileDialog, SaveDialog and etc, check [sqweek/dialog](https://github.com/sqweek/dialog), it provides cross platform dialogs.
