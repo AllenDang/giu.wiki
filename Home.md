@@ -1,13 +1,13 @@
-Welcome to the giu wiki!
+# Welcome to the giu wiki!
 
 giu is a immediate mode gui framework. Immediate mode gui is a concept of "GUI widgets doesn't retain any internal state", as a oppsite concept of retain mode gui (Qt, WxWidget, etc...).
 
 ## Layout
 giu uses a declerative layout system.
 
-First of all, let's see giu.Widget interface.
+First of all, let's see `giu.Widget` interface.
 
-```
+```go
 type Widget interface {
   Build()
 }
@@ -15,15 +15,14 @@ type Widget interface {
 
 It defines a single method named "Build", which will be used to create the widget.
 
-And the sencond concept is giu.Layout which is a simple []giu.Widget. It also implements the Widget interface and in it's Build method it will invoke Build method of all the widgets it contains.
+And the second concept is `giu.Layout` which is a simple `[]giu.Widget`. It also implements the Widget interface and in it's Build method it will invoke `Build` method of all the widgets it contains.
 
 So the layout system is very simple and easy to understand.
 
-**Each element of a giu.Layout will be place in a line.**
+**Q:** How to place each element of a `giu.Layout` in a line?\
+**A:** If you want to place multiple widgets one next to another in a same line, use `giu.Row` widget. 
 
-If you want to place multiple widgets one next to another in a same line, use giu.Line widget. 
-
-With this system, if you want to create a part of UI dynamically, just create function returns giu.Layout or giu.Widget.
+With this system, if you want to create a part of UI dynamically, just create function returns `giu.Layout` or `giu.Widget`.
 
 ### Split Layout
 To create live resizing split layout (horizontal or vertical), check [examples/splitter](https://github.com/AllenDang/giu/tree/master/examples/splitter).
@@ -31,7 +30,7 @@ To create live resizing split layout (horizontal or vertical), check [examples/s
 ![Split Layout Demo](https://raw.githubusercontent.com/AllenDang/giu/master/examples/splitter/SplitLayout.gif)
 
 ## Widgets
-Most of the widgets are easy to understand by seeing it's function signiture.
+Most of the widgets are easy to understand by seeing it's function signature.
 
 If you want to know more about how to use a specified widget, check [examples/widgets/](https://github.com/AllenDang/giu/tree/master/examples/widgets), it contains the usage of all widgets.
 
@@ -39,11 +38,51 @@ To create custom widget, check [examples/customwidget](https://github.com/AllenD
 
 To create a custom widget which needs to maintain it's own state, check [ProgressIndicator](https://github.com/AllenDang/giu/blob/master/ProgressIndicator.go), here is the demo [examples/extrawidgets](https://github.com/AllenDang/giu/tree/master/examples/extrawidgets).
 
-Another thing need to mention is the id of a interactable widget (button, InputText, selectable, etc...) should be unique.
+### ID
 
-To avoid the label becomes hard to read, add "##" in id string, any string after "##" will not be rendered, but still read a id.
+Another thing need to mention is the id of a interactable widget (button, InputText, selectable, etc...) should be unique. ID is a unique label, which generally every widget needs to be given. To see why it is important to give widgets unique IDs, lets run the following demo:
+<details><summary>Quick code</summary>
 
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/AllenDang/giu"
+)
+
+func loop() {
+	giu.SingleWindow().Layout(
+		giu.Button("").OnClick(func() {
+			fmt.Println("button 1 clicked")
+		}).ID("ok"),
+		giu.Button("").OnClick(func() {
+			fmt.Println("button 2 clicked")
+		}).ID("ok"), // <- this string is the same as the one above, lets see what happens
+	)
+}
+
+func main() {
+	giu.NewMasterWindow("Duplicated ID demo", 640, 480, 0).Run(loop)
+}
+```
+</details>
+
+
+By setting ID via "ID" method, enforce giu to set exactly as we pass. In the above example it is the same for both buttons. In current implementation it causes that on-click callback is not called for second button if it is clicked.
+
+**Q:** So how to set widget's ID manually?\
+**A:** Many widgets already implements `(*XYZWidget).ID(string)` method.
+
+In many widgets its ID is equal to its label (e.g. for Buttons)
+
+**Q:** But I want to have two buttons with the same label :confused: how to do this?\
+**A:** ID (label) consists of two parts - visible and invisible separated by double hash ("##").
 For example, "Button##1", will be rendered as "Button". "##Button1" will be rendered as "".
+
+Since [v0.5.5](https://github.com/AllenDang/giu/releases/tag/v0.5.5) giu implements Automatic ID Generator.
+It counts widget during rendering and adds unique number at the end of its ID. So if you create widgets in a normal way (e.g. by `giu.Button("name")` you don't need to worry about ID.
 
 ### Create widgets from loop
 Use giu.RangeBuilder.
@@ -57,6 +96,7 @@ layout := g.Layout {
   })
 }
 ```
+
 
 ## Event handling
 To check key/mouse events against specified widget, place giu.Event() below the widget.
