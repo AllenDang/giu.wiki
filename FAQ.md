@@ -22,7 +22,7 @@ Template:
 
 - for Question:
 
-```
+```(y5y in vim to copy)
 **Q:** Question text\
 **A:** answer
 
@@ -49,3 +49,10 @@ giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clic
 ```
 
 ---
+
+**Q:** How to use popups? I can't open them anyhow...\
+**A:** Generally poups are being refactored. Some useful information you can find in
+https://github.com/AllenDang/giu/issues/565
+
+---
+
