@@ -148,7 +148,21 @@ Check [examples/canvas](https://github.com/AllenDang/giu/tree/master/examples/ca
 Check [examples/multiplefonts](https://github.com/AllenDang/giu/tree/master/examples/multiplefonts) for usage.
 
 ## Style related
-TBD
+Applying various styles allows you customize your application.
+For full code take a look on [examples/setstyle](https://github.com/AllenDang/giu/tree/master/examples/multiplefonts).
+
+GIU provides a special type of widget called `StyleSetter`. You put it as a normal widget in any layout.
+Create it by calling `giu.Style()`. It creates factory-like object instance.
+At any point (but only once) call `To(...)` method and specify layout which
+style aplies to. You can also call `SetStyle` or `SetColor` methods with appropiate
+ID and value.
+
+### `SetStyle` VS `SetStyleFloat`
+There are two types of `StyleVar`s:
+- one represented by single float
+- and second repreented by 2-dimensional Vec2 (simplified in giu as just width and height)
+
+You can find out which variant you need to use in description of StyleVarID
 
 ## Deployment
 ### Build Windows executable from MacOS
