@@ -35,3 +35,10 @@ Work in progress! Feel free to post any suggestions in [this issue](https://gith
 **A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
 this, you need to call `giu.Update()` whenever you want to redraw UI.
 
+**Q:** How to handle double-click event on any widget?\
+**A:** To do this, you simply need to use [`EventHandler`](https://github.com/AllenDang/giu/wiki#event-handling)
+```go
+giu.Button("Double-click me"),
+giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clicked!")}),
+```
+
