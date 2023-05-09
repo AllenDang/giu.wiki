@@ -33,6 +33,8 @@ Template:
 
 Work in progress! Feel free to post any suggestions in [this issue](https://github.com/AllenDang/giu/issues/276)
 
+---
+
 **Q:** My app is refreshed only when I move my mouse type something, so my constantly changing Widgets doesn't work\
 **A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
 this, you need to call `giu.Update()` whenever you want to redraw UI.
