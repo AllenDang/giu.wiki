@@ -47,3 +47,5 @@ this, you need to call `giu.Update()` whenever you want to redraw UI.
 giu.Button("Double-click me"),
 giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clicked!")}),
 ```
+
+---
