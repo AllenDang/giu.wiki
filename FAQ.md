@@ -13,7 +13,7 @@ Template:
 - for Category:
 
 ```y5y in vim to copy
-<details><summary>Category Description</summary>
+<details><summary><h2>Category Description</h2></summary>
 
 
 
@@ -73,13 +73,38 @@ If `false` is returned, window remains opened.
 
 ---
 
+**Q:** My app is refreshed only when I move my mouse type something, so my constantly changing Widgets doesn't work\
+**A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
+this, you need to call `giu.Update()` whenever you want to redraw UI.
+
 </details>
 
 ---
 
-**Q:** My app is refreshed only when I move my mouse type something, so my constantly changing Widgets doesn't work\
-**A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
-this, you need to call `giu.Update()` whenever you want to redraw UI.
+<details><summary><h2>Windows</h2></summary>
+
+**Q:** What is a Window?\
+**A:** Window is a place where widgets are actually rendered.
+Windows are placed inside of MasterWindow.
+
+---
+
+**Q:** What are the types of Windows?\
+**A:** [Dear ImGui](https://github.com/ocornut/imgui) has 3 types of windows:
+- Window - couldb be moved around workspace. You can have as many Windows as you wish.
+- Popup - is a special kind of window. It appears only when some specified action happens (e.g. Tooltip)
+- Popup Modal - when this window appears, everything else becomes grayed as long as it is open. (e.g. Yes/No dialog)
+
+GIU separates one more window type:
+- Single Window - covers whole workspace. May be used as an alternative to many Windows in simple apps.
+
+---
+
+**Q:** How to use popups? I can't open them anyhow...\
+**A:** Generally poups are being refactored. Some useful information you can find in
+[this issue](https://github.com/AllenDang/giu/issues/565)
+
+</details>
 
 ---
 
@@ -90,11 +115,6 @@ giu.Button("Double-click me"),
 giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clicked!")}),
 ```
 
----
-
-**Q:** How to use popups? I can't open them anyhow...\
-**A:** Generally poups are being refactored. Some useful information you can find in
-[this issue](https://github.com/AllenDang/giu/issues/565)
 
 ---
 
