@@ -104,7 +104,21 @@ GIU separates one more window type:
 **A:** Generally poups are being refactored. Some useful information you can find in
 [this issue](https://github.com/AllenDang/giu/issues/565)
 
+---
+
 </details>
+
+<details><summary><h2>General/Widgets</h2></summary>
+
+**Q:** What is Widget?\
+**A:** Widget is a single unit of GIU system. It usually represens a single item (like button, text field)
+or some more complex structure (like SplitLayout or Date Picker)
+Refer to [wiki](https://github.com/AllenDang/giu/wiki#widgets).
+
+---
+
+**Q:** What is Layout?\
+**A:** Layout is a group of Widgets. Technically it is a widget too.
 
 ---
 
@@ -115,6 +129,7 @@ giu.Button("Double-click me"),
 giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clicked!")}),
 ```
 
-
 ---
+
+</details>
 
