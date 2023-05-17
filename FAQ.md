@@ -77,9 +77,9 @@ If `false` is returned, window remains opened.
 **A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
 this, you need to call `giu.Update()` whenever you want to redraw UI.
 
-</details>
-
 ---
+
+</details>
 
 <details><summary><h2>Windows</h2></summary>
 
