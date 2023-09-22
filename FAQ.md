@@ -47,13 +47,13 @@ You can however have many imgui windows.
 
 ---
 
-**Q:** What is Run function?
+**Q:** What is Run function?\
 **A:** It is the most important method of "MasterWindow".
 You use this to specify, which function should be treated as loop function.
 
 ---
 
-**Q:** So what is the `loop` function?
+**Q:** So what is the `loop` function?\
 **A:** This function is responsible for doing everything about imgui.
 Its may task is to draw widgets that will be visible in MasterWindow.
 For more details, refer to [examples](https://github.com/AllenDang/giu/blob/master/examples)
@@ -73,7 +73,7 @@ If `false` is returned, window remains opened.
 
 ---
 
-**Q:** My app is refreshed only when I move my mouse type something, so my constantly changing Widgets doesn't work\
+**Q:** My app is refreshed only when I move my mouse or type something, so my constantly changing Widgets doesn't work\
 **A:** Giu implements Power Saving Mode. UI is not re-rendered if no event happens. To baypass
 this, you need to call `giu.Update()` whenever you want to redraw UI.
 
