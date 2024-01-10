@@ -139,5 +139,57 @@ it in your project!
 
 ---
 
+**Q:** Whats the difference between `MenuBar` and `MainMenuBar`? \
+**A:** You use `MainMenuBar` with a standard setup when you use multiple `WindowWidgets`.
+However if you use `SingleWindow` and you want a menubar, you should use
+`SingleWiowWithMenuBar` and `MenuBar`.
+
+<details><summary>Check out this code</summary>
+
+```go
+package main
+
+import "github.com/AllenDang/giu"
+
+var singleWindow bool
+
+func menubarLayout() giu.Widget {
+	return giu.Layout{
+		giu.Menu("File").Layout(
+			giu.MenuItem("Save"),
+		),
+	}
+}
+
+func loop() {
+	if singleWindow {
+		giu.SingleWindowWithMenuBar().Layout(
+			giu.MenuBar().Layout(menubarLayout()),
+			giu.Checkbox("Show single window", &singleWindow),
+		)
+	} else {
+		giu.MainMenuBar().Layout(
+			menubarLayout(),
+		).Build()
+		giu.Window("Window 1").Layout(
+			giu.Label("I am a window 1"),
+		)
+		giu.Window("Window 2").Layout(
+			giu.Label("I am a window 2"),
+			giu.Checkbox("Show single window", &singleWindow),
+		)
+	}
+}
+
+func main() {
+	wnd := giu.NewMasterWindow("Menubar usage", 640, 480, 0)
+	wnd.Run(loop)
+}
+```
+
+</details>
+
+---
+
 </details>
 
