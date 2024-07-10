@@ -193,5 +193,16 @@ func main() {
 
 ---
 
+**Q:** CustomWidget inside of RowWidget? \
+**A:** Generally, you should avoid using CustomWidget as long as you can, especially inside of RowWidget.
+
+Reason for that is, that our Layout system has no control over what happens inside of the `CustomWidget`.
+
+What you need to know about RowWidget is that this widget is only a wrap for `imgui.SameLine` call after each widget inside it.
+The opposite to `imgui.SameLine` is `imgui.NewLine` which you can use to undo the effect of `imgui.SameLine` if you really need it.
+[Here is an issue about RowWidget](https://github.com/AllenDang/giu/issues/572)
+
+---
+
 </details>
 
