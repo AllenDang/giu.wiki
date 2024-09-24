@@ -165,6 +165,7 @@ There are two types of `StyleVar`s:
 You can find out which variant you need to use in description of StyleVarID
 
 ## Deployment
+
 ### Build Windows executable from MacOS
 1. Install mingw-w64.
 `brew install mingw-w64`
@@ -190,3 +191,17 @@ chmod +x ./build_win.sh
 ```
 
 4. Run `/.build_win.sh`.
+
+### Build Windows executable from Linux
+
+1. Install mingw64 gcc and g++
+    - Fedora/Red Hat: `sudo dnf install mingw64-gcc-c++`
+    - Debian/Ubuntu: `sudo apt install gcc-mingw-w64 g++-mingw-w64`
+2. Run `go build` with proper environment variables:
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC="x86_64-w64-mingw32-gcc" CXX="x86_64-w64-mingw32-g++" go build -o YourExeName.exe
+```
+You can also use zig instead of mingw:
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=1 CC="zig cc -target x86_64-windows" CXX="zig c++ -target x86_64-windows" go build -o YourExeName.exe
+```
