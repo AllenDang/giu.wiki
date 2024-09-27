@@ -215,7 +215,8 @@ Some widgets (most probably your custom widgets, but some giu's widgets too) nee
 <details><summary>Example</summary>
 
 You want to create widget called `CatWidget` and whenever you call `Cat()` in `giu.Layout` you want to see "The name of the cat is: [input field]".
-To do this you can of course create a global variable for name of each cat, but assume you want to avoid createing so many global variables (we don't like them) for each of your cats (what if you have 100 of them?).
+
+To do this you can of course create a global variable for name of each cat, but assume you want to avoid createing so many global variables (we don't like them) for each of your cats (what if you have 100 cats?:cat: :cat: :cat: ... :Cat:).
 
 You **cannot** do like this:
 
