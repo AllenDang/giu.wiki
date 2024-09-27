@@ -284,16 +284,16 @@ func (w *CatWidget) getState() *catState {
 	newState := w.newState()
 	giu.SetState(giu.Context, w.stateID(), newState)
 
-	return w.GetState()
+	return w.getState()
 }
 
 func (w *CatWidget) newState() *catState {
-	return &State{
+	return &catState{
         // initialize here
     }
 }
 
-func (w *CatWidget) stateID() string {
+func (w *CatWidget) stateID() giu.ID {
     return w.id
 }
 ```
@@ -302,7 +302,7 @@ We also need to edit our `CatWidget` struct in the following way:
 
 ```go
 type CatWidget struct {
-    id string // this should be unique for each cat
+    id giu.ID // this should be unique for each cat
 }
 
 func Cat() *CatWidget {
@@ -315,7 +315,7 @@ func Cat() *CatWidget {
 It is also recommended to add the following method:
 
 ```go
-func (w *CatWidget) ID(id string) *CatWIdget {
+func (w *CatWidget) ID(id giu.ID) *CatWidget {
     w.id = id
     return w
 }
@@ -335,6 +335,90 @@ func (c *CatWidget) Build() {
     }.Build()
 }
 ```
+
+Below is the whole code. Note that it also adds an example usage of `newState`
+
+<details><summary>Full code</summary>
+
+```go
+package main
+
+import (
+	"github.com/AllenDang/giu"
+)
+
+type catState struct {
+	catName string
+}
+
+func (c *catState) Dispose() {
+	// nothing to do here
+}
+
+func (w *CatWidget) getState() *catState {
+	if s := giu.GetState[catState](giu.Context, w.stateID()); s != nil {
+		return s
+	}
+
+	newState := w.newState()
+	giu.Context.SetState(w.stateID(), newState)
+
+	return w.getState()
+}
+
+func (w *CatWidget) newState() *catState {
+	return &catState{
+		catName: w.defaultName,
+	}
+}
+
+func (w *CatWidget) stateID() giu.ID {
+	return w.id
+}
+
+type CatWidget struct {
+	id          giu.ID // this should be unique for each cat
+	defaultName string
+}
+
+func Cat() *CatWidget {
+	return &CatWidget{
+		id: giu.GenAutoID("cat"), // this guarants an unique value
+	}
+}
+
+func (w *CatWidget) ID(id giu.ID) *CatWidget {
+	w.id = id
+	return w
+}
+
+func (w *CatWidget) DefaultName(name string) *CatWidget {
+	w.defaultName = name
+	return w
+}
+
+func (c *CatWidget) Build() {
+	state := c.getState()
+	giu.Layout{
+		giu.Label("The name of the cat is:"),
+		giu.InputText(&state.catName),
+	}.Build()
+}
+
+func loop() {
+	giu.SingleWindow().Layout(
+		Cat().DefaultName("Luna"),
+		Cat(),
+		Cat(),
+	)
+}
+
+func main() {
+	giu.NewMasterWindow("Cats example [state, custom widet].", 800, 600, 0).Run(loop)
+}
+```
+
+</details>
 
 </details>
 
