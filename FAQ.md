@@ -206,3 +206,144 @@ The opposite to `imgui.SameLine` is `imgui.NewLine` which you can use to undo th
 
 </details>
 
+<details><summary><h2>State</h2></summary>
+
+**Q:** What is state stystem?\
+**A:** You may notice some widgets uses `Context.Get/SetState`. Widgets in giu are created dynamically - every frame giu calls widget's creator e.g. `giu.Button(...)`.
+Some widgets (most probably your custom widgets, but some giu's widgets too) needs to store their internal data somewhere. Consider the example below.
+
+<details><summary>Example</summary>
+
+You want to create widget called `CatWidget` and whenever you call `Cat()` in `giu.Layout` you want to see "The name of the cat is: [input field]".
+To do this you can of course create a global variable for name of each cat, but assume you want to avoid createing so many global variables (we don't like them) for each of your cats (what if you have 100 of them?).
+
+You **cannot** do like this:
+
+```go
+type CatWidget struct {
+    catName string // DON'T DO THIS
+}
+
+func Cat() CatWidget {
+    return CatWidget{}
+}
+
+func (c *CatWidget) Build() {
+    giu.Layout{
+        giu.Label("The name of the cat is:"),
+        giu.InputText(&c.catName),
+    }.Build()
+}
+```
+
+you can't do this because you'd probably want to use this widget like:
+
+```go
+giu.SingleWindow().Layout(Cat(), Cat(), Cat())
+```
+
+If you run the above code you'll notice, that you can't type anything in the input field. This is because every time `Cat()` is called, new `CatWidget` is created and `catName` is empty. And this is called every frame so pretty often :smile:.
+
+This is where state system comes. Go to the next example for olution.  
+
+</details>
+
+**Q:** How to use state system?\
+**A:** In short: Create struct, use `Context.SetState` to set it and `Context.GetState` to get it when you need.
+You also need to have a unique key called `ID`. Consider the next part of an example below.
+
+<details><summary>Example part. 2</summary>
+
+So, you have our cat :cat:.
+
+now create a new struct called `catState` (it does not need to be public)
+
+```go
+type catState struct {
+    catName string
+}
+```
+
+This state also needs to have a `Dispose` function (explained in the next question). Our `Dispose` could be empty.
+
+```go
+func (c *catState) Dispose() {
+    // nothing to do here
+}
+```
+
+Below, is a really useful code that you may really want to include in your programm:
+
+```go
+func (w *CatWidget) getState() *catState {
+	if s := giu.GetState[catState](giu.Context, w.stateID()); s != nil {
+		return s
+	}
+
+	newState := w.newState()
+	giu.SetState(giu.Context, w.stateID(), newState)
+
+	return w.GetState()
+}
+
+func (w *CatWidget) newState() *catState {
+	return &State{
+        // initialize here
+    }
+}
+
+func (w *CatWidget) stateID() string {
+    return w.id
+}
+```
+
+We also need to edit our `CatWidget` struct in the following way:
+
+```go
+type CatWidget struct {
+    id string // this should be unique for each cat
+}
+
+func Cat() *CatWidget {
+    return &CatWidget{
+        id: giu.GenAutoID("cat"), // this guarants an unique value
+    }
+}
+```
+
+It is also recommended to add the following method:
+
+```go
+func (w *CatWidget) ID(id string) *CatWIdget {
+    w.id = id
+    return w
+}
+```
+
+Because it may happen that `giu.AutoID` system doesn't work as expected.
+
+:information_source: Alternatively you can request `id` in the `Cat` method but we don't recommend it.
+
+The `Build` method should look as follows:
+```go
+func (c *CatWidget) Build() {
+    state := c.getState()
+    giu.Layout{
+        giu.Label("The name of the cat is:"),
+        giu.InputText(&state.catName),
+    }.Build()
+}
+```
+
+</details>
+
+**Q:** How `Dispose` function works?\
+**A:** Dispose is called when state is getting removed. It happens, when it wasn't accessed in some frame.
+At the beginning of the frame a bool value on all states in `Context` is set to `false`. During the loop call, whenever `GetState` is called on a specific
+state this bool is set to `true`. At the end of the frame, bools are checked and if some state still has `false` it gets removed.
+
+---
+
+
+
+</details>
