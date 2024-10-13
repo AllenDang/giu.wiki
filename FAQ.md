@@ -108,6 +108,16 @@ a nice in use wrapper for cimgui-go popups system.
 
 ---
 
+**Q:** I can drag my Window out of the MasterWindow! I don't want that! \
+**A:** This is a new Dear ImGui feature from the docking branch that is enabled by default in cimgui-go.
+To disable it, do the following after `NewMasterWindow`:
+```go
+io := imgui.CurrentIO()
+io.SetConfigFlags(io.ConfigFlags() & ^imgui.ConfigFlagsViewportsEnable)
+```
+
+---
+
 </details>
 
 <details><summary><h2>General/Widgets</h2></summary>
