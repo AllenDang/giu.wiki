@@ -37,7 +37,7 @@ Work in progress! Feel free to post any suggestions in [this issue](https://gith
 
 **Q:** I see `build constraints exclude all Go files in <some cimgui-go path>` when trying to build.\
 **A:** Check the following:
-1. ensure you have CGO enabled (`CGO_ENABLE=1`). Also make sure you have C/C++ compilers installed.
+1. ensure you have CGO enabled (`CGO_ENABLED=1`). Also make sure you have C/C++ compilers installed.
 2. there was a [bug](https://github.com/AllenDang/giu/issues/859) for giu versions prior to v0.9.0. If your project requires giu <= v0.8.x and cimgui-go >= v1.0.0, you will experience this error.
 Upgrade giu to v0.9.0 or later to fix this issue.
 
