@@ -114,7 +114,19 @@ GIU separates one more window type:
 
 **Q:** How to use popups? I can't open them anyhow...\
 **A:** Generally poups are being refactored. Some useful information you can find in
-[this issue](https://github.com/AllenDang/giu/issues/565)
+[this issue](https://github.com/AllenDang/giu/issues/565).
+Especially, the code [here](https://github.com/AllenDang/giu/issues/565#issuecomment-1279962476) describes
+a nice in use wrapper for cimgui-go popups system.
+
+---
+
+**Q:** I can drag my Window out of the MasterWindow! I don't want that! \
+**A:** This is a new Dear ImGui feature from the docking branch that is enabled by default in cimgui-go.
+To disable it, do the following after `NewMasterWindow`:
+```go
+io := imgui.CurrentIO()
+io.SetConfigFlags(io.ConfigFlags() & ^imgui.ConfigFlagsViewportsEnable)
+```
 
 ---
 
@@ -203,5 +215,242 @@ func main() {
 
 ---
 
+**Q:** CustomWidget inside of RowWidget? \
+**A:** Generally, you should avoid using CustomWidget as long as you can, especially inside of RowWidget.
+
+Reason for that is, that our Layout system has no control over what happens inside of the `CustomWidget`.
+
+What you need to know about RowWidget is that this widget is only a wrap for `imgui.SameLine` call after each widget inside it.
+The opposite to `imgui.SameLine` is `imgui.NewLine` which you can use to undo the effect of `imgui.SameLine` if you really need it.
+[Here is an issue about RowWidget](https://github.com/AllenDang/giu/issues/572)
+
+---
+
 </details>
 
+<details><summary><h2>State</h2></summary>
+
+**Q:** What is state stystem?\
+**A:** You may notice some widgets uses `Context.Get/SetState`. Widgets in giu are created dynamically - every frame giu calls widget's creator e.g. `giu.Button(...)`.
+Some widgets (most probably your custom widgets, but some giu's widgets too) needs to store their internal data somewhere. Consider the example below.
+
+<details><summary>Example</summary>
+
+You want to create widget called `CatWidget` and whenever you call `Cat()` in `giu.Layout` you want to see "The name of the cat is: [input field]".
+
+To do this you can of course create a global variable for name of each cat, but assume you want to avoid createing so many global variables (we don't like them) for each of your cats (what if you have 100 cats? :cat: :cat: :cat: ... :cat:).
+
+You **cannot** do like this:
+
+```go
+type CatWidget struct {
+    catName string // DON'T DO THIS
+}
+
+func Cat() CatWidget {
+    return CatWidget{}
+}
+
+func (c *CatWidget) Build() {
+    giu.Layout{
+        giu.Label("The name of the cat is:"),
+        giu.InputText(&c.catName),
+    }.Build()
+}
+```
+
+you can't do this because you'd probably want to use this widget like:
+
+```go
+giu.SingleWindow().Layout(Cat(), Cat(), Cat())
+```
+
+If you run the above code you'll notice, that you can't type anything in the input field. This is because every time `Cat()` is called, new `CatWidget` is created and `catName` is empty. And this is called every frame so pretty often :smile:.
+
+This is where state system comes. Go to the next example for olution.  
+
+</details>
+
+**Q:** How to use state system?\
+**A:** In short: Create struct, use `Context.SetState` to set it and `Context.GetState` to get it when you need.
+You also need to have a unique key called `ID`. Consider the next part of an example below.
+
+<details><summary>Example part. 2</summary>
+
+So, you have our cat :cat:.
+
+now create a new struct called `catState` (it does not need to be public)
+
+```go
+type catState struct {
+    catName string
+}
+```
+
+This state also needs to have a `Dispose` function (explained in the next question). Our `Dispose` could be empty.
+
+```go
+func (c *catState) Dispose() {
+    // nothing to do here
+}
+```
+
+Below, is a really useful code that you may really want to include in your programm:
+
+```go
+func (w *CatWidget) getState() *catState {
+	if s := giu.GetState[catState](giu.Context, w.stateID()); s != nil {
+		return s
+	}
+
+	newState := w.newState()
+	giu.SetState(giu.Context, w.stateID(), newState)
+
+	return w.getState()
+}
+
+func (w *CatWidget) newState() *catState {
+	return &catState{
+        // initialize here
+    }
+}
+
+func (w *CatWidget) stateID() giu.ID {
+    return w.id
+}
+```
+
+We also need to edit our `CatWidget` struct in the following way:
+
+```go
+type CatWidget struct {
+    id giu.ID // this should be unique for each cat
+}
+
+func Cat() *CatWidget {
+    return &CatWidget{
+        id: giu.GenAutoID("cat"), // this guarants an unique value
+    }
+}
+```
+
+It is also recommended to add the following method:
+
+```go
+func (w *CatWidget) ID(id giu.ID) *CatWidget {
+    w.id = id
+    return w
+}
+```
+
+Because it may happen that `giu.AutoID` system doesn't work as expected.
+
+:information_source: Alternatively you can request `id` in the `Cat` method but we don't recommend it.
+
+The `Build` method should look as follows:
+```go
+func (c *CatWidget) Build() {
+    state := c.getState()
+    giu.Layout{
+        giu.Label("The name of the cat is:"),
+        giu.InputText(&state.catName),
+    }.Build()
+}
+```
+
+Below is the whole code. Note that it also adds an example usage of `newState`
+
+<details><summary>Full code</summary>
+
+```go
+package main
+
+import (
+	"github.com/AllenDang/giu"
+)
+
+type catState struct {
+	catName string
+}
+
+func (c *catState) Dispose() {
+	// nothing to do here
+}
+
+func (w *CatWidget) getState() *catState {
+	if s := giu.GetState[catState](giu.Context, w.stateID()); s != nil {
+		return s
+	}
+
+	newState := w.newState()
+	giu.Context.SetState(w.stateID(), newState)
+
+	return w.getState()
+}
+
+func (w *CatWidget) newState() *catState {
+	return &catState{
+		catName: w.defaultName,
+	}
+}
+
+func (w *CatWidget) stateID() giu.ID {
+	return w.id
+}
+
+type CatWidget struct {
+	id          giu.ID // this should be unique for each cat
+	defaultName string
+}
+
+func Cat() *CatWidget {
+	return &CatWidget{
+		id: giu.GenAutoID("cat"), // this guarants an unique value
+	}
+}
+
+func (w *CatWidget) ID(id giu.ID) *CatWidget {
+	w.id = id
+	return w
+}
+
+func (w *CatWidget) DefaultName(name string) *CatWidget {
+	w.defaultName = name
+	return w
+}
+
+func (c *CatWidget) Build() {
+	state := c.getState()
+	giu.Layout{
+		giu.Label("The name of the cat is:"),
+		giu.InputText(&state.catName),
+	}.Build()
+}
+
+func loop() {
+	giu.SingleWindow().Layout(
+		Cat().DefaultName("Luna"),
+		Cat(),
+		Cat(),
+	)
+}
+
+func main() {
+	giu.NewMasterWindow("Cats example [state, custom widet].", 800, 600, 0).Run(loop)
+}
+```
+
+</details>
+
+</details>
+
+**Q:** How `Dispose` function works?\
+**A:** Dispose is called when state is getting removed. It happens, when it wasn't accessed in some frame.
+At the beginning of the frame a bool value on all states in `Context` is set to `false`. During the loop call, whenever `GetState` is called on a specific
+state this bool is set to `true`. At the end of the frame, bools are checked and if some state still has `false` it gets removed.
+
+---
+
+
+
+</details>
