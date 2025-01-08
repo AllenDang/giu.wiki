@@ -136,8 +136,10 @@ giu.SingleWindow().Layout(
 After that, you could invoke `giu.Msgbox` at anywhere to display a message box.
 
 ### Custom dialogs (Popup/PopupModal)
-Use `giu.PopupModal` to build a custom dialog, and use `giu.OpenPopup` and `giu.CloseCurrentPopup` to control it. Also check out [FAQ](./FAQ.md)/Window and this issue:
-- https://github.com/AllenDang/giu/issues/565
+Use `giu.PopupModal` to build a custom dialog, and use `giu.OpenPopup` and `giu.CloseCurrentPopup` to control it. Here are some important informations about `PopupWidget` as well as `PopupModalWidget`:
+- remember to open popup in the same level it is defined
+- IsOpen should generally be only getter (changing respective variable's value will not cause popup open/close)
+- there is a bypass code below: https://github.com/AllenDang/giu/issues/565#issuecomment-1279962476
 
 ### OS related dialogs
 If you need OS related dialogs like OpenFileDialog, SaveDialog and etc, check [sqweek/dialog](https://github.com/sqweek/dialog), it provides cross platform dialogs.
