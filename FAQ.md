@@ -112,8 +112,8 @@ GIU separates one more window type:
 
 ---
 
-**Q:** How to use popups? I can't open them anyhow...\
-**A:** Generally poups are being refactored. Some useful information you can find in
+**Q:** How to use popups? I can't open them...\
+**A:** Generally poups are being refactored. You can find some useful information in
 [this issue](https://github.com/AllenDang/giu/issues/565).
 Especially, the code [here](https://github.com/AllenDang/giu/issues/565#issuecomment-1279962476) describes
 a nice in use wrapper for cimgui-go popups system.
