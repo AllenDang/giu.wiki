@@ -156,10 +156,8 @@ giu.Event().OnDClick(giu.MouseButtonLeft, func() {fmt.Println("I was double clic
 ---
 
 **Q:** Is it possible to wrap text in the `InputTextMultilineWidget`? \
-**A:** Unfortunately, there is no such a way implemented in `giu` yet.
-However there is a code written by [@rasteric](https://github.com/rasteric) postend
-[here](https://github.com/AllenDang/giu/issues/434#issuecomment-1321222023). You can implement
-it in your project!
+**A:** Yes! You can use `giu.InputTextFlagsWordWrap` as a flag for your `InputTextMultilineWidget`.
+And [here](https://github.com/AllenDang/giu/issues/434) is a historical way to do this manually (not recommended anymore but you do you, you can check it out :smile:).
 
 ---
 
